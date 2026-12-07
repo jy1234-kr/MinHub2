@@ -24,3 +24,13 @@ Cloudflare secrets and environment-variable values are not stored in this reposi
 ## Notes
 
 This repository snapshot documents the currently deployed code. Test changes in a separate environment before replacing production Workers.
+
+
+## MinHub 2 dashboard UI
+
+The repository root also contains the static dashboard and service workspace pages:
+
+- `index.html` — responsive dashboard with sidebar navigation, service search, status overview, recent activity, and dark/light theme.
+- `service.html?app=chat|mintube|community|minecraft` — responsive service-specific workspace layouts.
+
+The Cloudflare Pages project `minhub2` serves these static pages from the repository root. Existing Worker services listed above remain separate deployments.
