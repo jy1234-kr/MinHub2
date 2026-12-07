@@ -14,7 +14,7 @@ async function hashPassword(password) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
   const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 100000 }, key, 256);
-  return `pbkdf2$100000${base64(salt)}${base64(bits)}`;
+  return `pbkdf2$100000$${base64(salt)}$${base64(bits)}`;
 }
 async function isAdmin(user, env) {
   if (!user) return false;
