@@ -1,22 +1,52 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MinHub 2 서비스</title>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>MinHub 2</title>
 <style>
-:root{font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;--bg:#0b1220;--surface:#111c2e;--card:#17243a;--line:#263750;--text:#eef4ff;--muted:#9aacc5;--accent:#68a7ff;--blue:#397fe5;color-scheme:dark}
-:root[data-theme=light]{--bg:#f3f6fb;--surface:#fff;--card:#fff;--line:#dce5f1;--text:#142238;--muted:#63748c;--accent:#286ed2;--blue:#1e5bb6;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}.wrap{max-width:1050px;margin:auto;padding:24px clamp(16px,4vw,44px)}header{display:flex;align-items:center;gap:12px;margin-bottom:35px}.brand{font-weight:850;font-size:19px}.brand span{color:var(--accent)}.spacer{flex:1}button,a{font:inherit}button{cursor:pointer}.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 14px;border-radius:12px;text-decoration:none}.hero{padding:clamp(24px,5vw,42px);border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 90% 10%,#397fe533,transparent 40%),var(--surface)}.eyebrow{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,42px);margin:12px 0}.hero p{color:var(--muted);line-height:1.7;margin:0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}.card{padding:20px;border:1px solid var(--line);background:var(--card);border-radius:18px}.card h2{font-size:15px;margin:0 0 9px}.card p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}.note{margin-top:18px;padding:15px 17px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:12px;line-height:1.7}.actions{display:flex;gap:9px;margin-top:23px;flex-wrap:wrap}.primary{background:var(--blue);border-color:var(--blue);color:white}@media(max-width:580px){.grid{grid-template-columns:1fr}.wrap{padding:17px 14px}}
-</style></head><body><div class="wrap">
-<header><div class="brand">M MinHub <span>2</span></div><div class="spacer"></div><button class="btn" id="theme">테마 전환</button><a class="btn" href="index.html">← 메인 허브</a></header>
-<section class="hero"><div class="eyebrow">MINHUB SERVICE</div><h1 id="title">서비스</h1><p id="description">MinHub 서비스 공간</p><div class="actions"><a class="btn primary" href="index.html">대시보드로 돌아가기</a></div></section>
-<section class="grid"><article class="card"><h2 id="featureTitle">서비스 기능</h2><p id="featureText">이 서비스의 세부 기능을 준비하고 있습니다.</p></article><article class="card"><h2>계정 연동</h2><p>MinHub 통합 로그인은 인증 서버 연결 후 활성화됩니다. 현재 이 화면은 UI 시안이며 로그인이나 사용자 데이터 저장은 아직 동작하지 않습니다.</p></article></section>
-<div class="note" id="notice">현재 저장소에는 서비스 백엔드가 포함되어 있지 않습니다. 실제 채팅, 영상 재생, 게시글, Minecraft 서버 생성 기능은 각 서비스 API와 연결해야 합니다.</div>
-</div><script>
-const data={
-chat:{title:'채팅',desc:'실시간 대화와 채널을 위한 커뮤니케이션 공간',ft:'대화 공간',fx:'채널 목록, 대화 목록, 메시지 입력 UI를 연결할 수 있습니다.'},
-mintube:{title:'MinTube',desc:'Youtube.js 기반 영상 탐색 및 시청 서비스',ft:'영상 탐색',fx:'검색, 영상 목록, 플레이어 UI를 연결할 수 있습니다.'},
-community:{title:'커뮤니티',desc:'게시글과 주제별 토론을 위한 커뮤니티',ft:'게시판',fx:'게시글 목록, 글쓰기, 댓글 및 카테고리 UI를 연결할 수 있습니다.'},
-minecraft:{title:'Minecraft 멀티',desc:'개인 서버 생성과 공개 서버 탐색을 위한 공간',ft:'서버 관리',fx:'서버 생성, 주소 관리, 공개 서버 목록과 접속 안내 UI를 연결할 수 있습니다.'}
+:root{font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;color-scheme:dark;--bg:#080f1d;--surface:#101b2d;--card:#142238;--card2:#1a2b44;--line:#263a55;--text:#eff5ff;--muted:#91a5c1;--accent:#70adff;--blue:#347de5;--green:#43c99a;--shadow:0 18px 48px #0003}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f6fb;--surface:#fff;--card:#fff;--card2:#edf3fb;--line:#dce5f1;--text:#142238;--muted:#667891;--accent:#286ed2;--blue:#286ed2;--shadow:0 14px 35px #18345b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}button,a{font:inherit}button{cursor:pointer}.wrap{max-width:1240px;margin:auto;padding:22px clamp(15px,4vw,48px) 45px}
+header{height:54px;display:flex;align-items:center;gap:12px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:850;letter-spacing:-.5px}.logo{width:35px;height:35px;border-radius:11px;background:linear-gradient(145deg,#78bcff,#3475db);display:grid;place-items:center;color:white}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:1.5px;margin-top:1px}.spacer{flex:1}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 14px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:700;transition:.18s}.btn:hover{border-color:var(--accent);transform:translateY(-1px)}.primary{background:var(--blue);border-color:var(--blue);color:white}
+.hero{position:relative;overflow:hidden;padding:clamp(25px,5vw,48px);border:1px solid var(--line);border-radius:25px;background:radial-gradient(ellipse at 88% 8%,#347de533,transparent 38%),linear-gradient(130deg,var(--surface),var(--card));box-shadow:var(--shadow)}.hero:after{content:attr(data-symbol);position:absolute;right:7%;top:50%;transform:translateY(-50%);font-size:clamp(75px,13vw,150px);opacity:.10;pointer-events:none}.eyebrow{font-size:10px;color:var(--accent);font-weight:850;letter-spacing:2px}.hero h1{font-size:clamp(31px,5vw,46px);letter-spacing:-1.5px;margin:12px 0 9px}.hero p{color:var(--muted);line-height:1.7;margin:0;max-width:590px;font-size:14px}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 2px 14px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.4px}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:15px}.main-panel,.side-panel,.tile{border:1px solid var(--line);background:var(--surface);border-radius:19px}.main-panel{padding:20px;min-height:260px}.side-panel{padding:20px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.panel-title h3{font-size:13px;margin:0}.subtle{font-size:10px;color:var(--muted)}.placeholder{min-height:180px;border:1px dashed var(--line);border-radius:15px;background:linear-gradient(145deg,var(--card),transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px}.placeholder .symbol{font-size:32px;margin-bottom:10px}.placeholder strong{font-size:13px}.placeholder p{font-size:11px;color:var(--muted);line-height:1.6;max-width:390px;margin:7px 0 0}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}.tile{padding:16px;min-height:105px;background:var(--card)}.tile .ico{font-size:19px}.tile h4{font-size:12px;margin:9px 0 4px}.tile p{font-size:10px;color:var(--muted);margin:0;line-height:1.5}
+.side-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.side-row:first-of-type{border-top:0}.side-ico{width:32px;height:32px;border-radius:10px;background:var(--card2);display:grid;place-items:center}.side-row strong{font-size:11px;display:block}.side-row small{font-size:10px;color:var(--muted)}.status{margin-left:auto;font-size:10px;color:var(--muted)}.status:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#e4ad54;margin-right:6px;vertical-align:1px}
+.notice{margin-top:15px;padding:14px 16px;border:1px solid var(--line);background:var(--card);border-radius:14px;color:var(--muted);font-size:11px;line-height:1.7}.notice strong{color:var(--text)}footer{display:flex;justify-content:space-between;gap:12px;margin-top:27px;color:var(--muted);font-size:10px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side-panel{order:2}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero:after{right:5%;opacity:.07}}
+@media(max-width:520px){.wrap{padding:14px 13px 30px}header{margin-bottom:18px}.brand{font-size:16px}.btn{padding:9px 10px;font-size:11px}.hero{border-radius:19px}.hero h1{font-size:34px}.quick-grid{gap:9px}.tile{padding:13px}.main-panel,.side-panel{padding:15px}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">M</div><div>MinHub <small>ONE PLACE · MANY SERVICES</small></div></div><div class="spacer"></div><button class="btn" id="theme">☼ 테마</button><a class="btn" href="index.html">← 메인 허브</a></header>
+<main>
+<section class="hero" id="hero" data-symbol="✦"><div class="eyebrow" id="eyebrow">MINHUB SERVICE</div><h1 id="title">서비스</h1><p id="description">MinHub 서비스 공간</p><div class="hero-actions"><a class="btn primary" id="mainAction" href="#workspace">서비스 열기 ↗</a><a class="btn" href="index.html">대시보드</a></div></section>
+<div class="section-head"><div><h2 id="workspaceTitle">워크스페이스</h2><p id="workspaceDesc">서비스 이용을 위한 작업 공간</p></div><span class="subtle">MINHUB 2 / WORKSPACE</span></div>
+<div class="layout" id="workspace">
+<section><div class="main-panel"><div class="panel-title"><h3 id="mainPanelTitle">시작하기</h3><span class="subtle">PREVIEW</span></div><div class="placeholder"><div class="symbol" id="mainSymbol">✦</div><strong id="placeholderTitle">서비스 화면을 준비하고 있습니다</strong><p id="placeholderText">실제 기능을 연결하기 전의 화면 미리보기입니다.</p></div></div><div class="quick-grid" id="quickGrid"></div></section>
+<aside class="side-panel"><div class="panel-title"><h3>서비스 정보</h3><span class="subtle">OVERVIEW</span></div><div class="side-row"><span class="side-ico">◈</span><div><strong>서비스 화면</strong><small>UI 미리보기</small></div><span class="status">준비 중</span></div><div class="side-row"><span class="side-ico">⌘</span><div><strong>MinHub 공통 테마</strong><small>다크 / 라이트</small></div><span class="status" id="themeStatus">적용됨</span></div><div class="side-row"><span class="side-ico">↗</span><div><strong>메인 허브</strong><small>서비스 간 이동</small></div><span class="status">사용 가능</span></div><div class="notice"><strong>안내</strong><br>현재는 UI 설계 단계입니다. 실제 데이터 저장, 로그인, 실시간 연결 기능은 아직 활성화되지 않았습니다.</div></aside>
+</div>
+</main>
+<footer><span>© 2026 MinHub 2</span><span>One hub. Many possibilities.</span></footer>
+</div>
+<script>
+const services={
+chat:{title:'채팅',desc:'대화와 채널을 한곳에서 관리하는 MinHub 커뮤니케이션 공간입니다.',eyebrow:'COMMUNICATION / CHAT',symbol:'💬',workspace:'대화 워크스페이스',wdesc:'채널과 대화를 위한 공간',panel:'대화 미리보기',placeholder:'대화가 이곳에 표시됩니다',detail:'채널을 선택하거나 새 대화를 시작할 수 있는 채팅 화면입니다.',cards:[['#','채널 목록','주제별 채널과 대화방'],['✉','메시지','메시지 작성 및 확인'],['◎','온라인 사용자','함께 있는 사용자 확인']]},
+mintube:{title:'MinTube',desc:'Youtube.js를 기반으로 영상 콘텐츠를 탐색하는 MinHub 영상 서비스입니다.',eyebrow:'VIDEO / MINTUBE',symbol:'▶️',workspace:'영상 워크스페이스',wdesc:'영상 탐색과 재생을 위한 공간',panel:'추천 영상',placeholder:'영상 콘텐츠가 이곳에 표시됩니다',detail:'검색 결과, 추천 영상과 플레이어가 배치될 영상 서비스 화면입니다.',cards:[['⌕','영상 검색','제목과 채널로 검색'],['▶','영상 플레이어','선택한 영상 재생'],['▤','보관함','나중에 볼 영상 모음']]},
+community:{title:'커뮤니티',desc:'관심 주제별 게시글을 읽고 의견을 나누는 MinHub 커뮤니티입니다.',eyebrow:'COMMUNITY / BOARD',symbol:'🗂️',workspace:'커뮤니티 워크스페이스',wdesc:'게시글과 주제별 토론 공간',panel:'최근 게시글',placeholder:'새로운 게시글이 이곳에 표시됩니다',detail:'게시글 목록과 카테고리, 글쓰기 기능이 배치될 커뮤니티 화면입니다.',cards:[['▤','게시판','주제별 게시글 탐색'],['＋','글쓰기','새 게시글 작성'],['♡','관심 글','저장한 게시글 모음']]},
+minecraft:{title:'Minecraft 멀티',desc:'직접 서버를 등록하고 관리하거나 다른 사용자의 서버를 찾아보는 공간입니다.',eyebrow:'GAMING / MINECRAFT',symbol:'🧱',workspace:'서버 워크스페이스',wdesc:'서버 등록과 탐색을 위한 공간',panel:'내 서버',placeholder:'등록한 Minecraft 서버가 이곳에 표시됩니다',detail:'서버 주소와 상태, 접속 정보를 확인하는 관리 화면입니다.',cards:[['＋','서버 등록','서버 주소와 설명 추가'],['▦','서버 탐색','공개 서버 목록 확인'],['⚙','서버 관리','등록 정보와 링크 관리']]}
 };
-const key=new URLSearchParams(location.search).get('app')||'chat',item=data[key]||data.chat;
-document.title=item.title+' | MinHub 2';document.getElementById('title').textContent=item.title;document.getElementById('description').textContent=item.desc;document.getElementById('featureTitle').textContent=item.ft;document.getElementById('featureText').textContent=item.fx;
-const root=document.documentElement;function theme(t){root.dataset.theme=t;localStorage.setItem('minhub-theme',t)}theme(localStorage.getItem('minhub-theme')||'dark');document.getElementById('theme').onclick=()=>theme(root.dataset.theme==='dark'?'light':'dark');
-</script></body></html>
+const key=new URLSearchParams(location.search).get('app')||'chat',s=services[key]||services.chat;
+document.title=s.title+' | MinHub 2';
+for(const [id,value] of Object.entries({title:s.title,description:s.desc,eyebrow:s.eyebrow,workspaceTitle:s.workspace,workspaceDesc:s.wdesc,mainPanelTitle:s.panel,mainSymbol:s.symbol,placeholderTitle:s.placeholder,placeholderText:s.detail}))document.getElementById(id).textContent=value;
+document.getElementById('hero').dataset.symbol=s.symbol;
+document.getElementById('quickGrid').innerHTML=s.cards.map(c=>'<article class="tile"><span class="ico">'+c[0]+'</span><h4>'+c[1]+'</h4><p>'+c[2]+'</p></article>').join('');
+const root=document.documentElement,themeBtn=document.getElementById('theme');
+function setTheme(t){root.dataset.theme=t;localStorage.setItem('minhub-theme',t);themeBtn.textContent=t==='dark'?'☼ 테마':'☾ 테마'}
+setTheme(localStorage.getItem('minhub-theme')||'dark');
+themeBtn.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+document.getElementById('mainAction').addEventListener('click',e=>{e.preventDefault();document.getElementById('workspace').scrollIntoView({behavior:'smooth'})});
+</script>
+</body></html>
