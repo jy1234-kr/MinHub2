@@ -16,5 +16,16 @@ export async function onRequest(context) {
     body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
     redirect: "manual"
   });
-  return fetch(forwarded);
+  const response = await fetch(forwarded);
+  const location = response.headers.get("Location");
+  // Keep protected-service login redirects on the Pages dashboard.
+  if (response.status >= 300 && response.status < 400 && location) {
+    const redirect = new URL(location);
+    if (redirect.origin === "https://minhub2.mintube.workers.dev" && redirect.searchParams.get("login") === "required") {
+      const responseHeaders = new Headers(response.headers);
+      responseHeaders.set("Location", redirect.pathname + redirect.search);
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers: responseHeaders });
+    }
+  }
+  return response;
 }
