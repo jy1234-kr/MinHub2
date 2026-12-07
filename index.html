@@ -18,10 +18,10 @@
 <section class="hero"><div class="eyebrow">YOUR DIGITAL SPACE</div><h1>필요한 모든 것,<br>하나의 허브에서.</h1><p>MinHub 2에서 다양한 서비스를 빠르게 찾아 이용하세요.</p><div class="hero-bottom"><label class="search"><span>⌕</span><input id="serviceSearch" type="search" placeholder="서비스 검색..." autocomplete="off"></label><button class="quick" id="allServices">서비스 둘러보기 ↗</button></div></section>
 <div class="section-head"><div><h2>서비스</h2><p>MinHub에서 이용할 수 있는 서비스</p></div></div>
 <section class="service-grid" id="serviceGrid">
-<button class="service" data-name="채팅 chat messenger"><span class="arrow">↗</span><span class="service-icon">💬</span><h3>채팅</h3><p>친구 및 사용자와 실시간으로 대화하는 공간</p><span class="tag">COMMUNICATION</span></button>
-<button class="service" data-name="mintube 유튜브 youtube video"><span class="arrow">↗</span><span class="service-icon">▶️</span><h3>MinTube</h3><p>Youtube.js 기반 영상 탐색 및 시청 공간</p><span class="tag">VIDEO</span></button>
-<button class="service" data-name="커뮤니티 community 게시판"><span class="arrow">↗</span><span class="service-icon">🗂️</span><h3>커뮤니티</h3><p>게시글을 작성하고 다양한 주제로 소통</p><span class="tag">COMMUNITY</span></button>
-<button class="service" data-name="마인크래프트 minecraft 서버 게임"><span class="arrow">↗</span><span class="service-icon">🧱</span><h3>Minecraft 멀티</h3><p>직접 서버를 만들거나 공개 서버에 접속</p><span class="tag">GAMING</span></button>
+<button class="service" data-app="chat" data-name="채팅 chat messenger"><span class="arrow">↗</span><span class="service-icon">💬</span><h3>채팅</h3><p>친구 및 사용자와 실시간으로 대화하는 공간</p><span class="tag">COMMUNICATION</span></button>
+<button class="service" data-app="mintube" data-name="mintube 유튜브 youtube video"><span class="arrow">↗</span><span class="service-icon">▶️</span><h3>MinTube</h3><p>Youtube.js 기반 영상 탐색 및 시청 공간</p><span class="tag">VIDEO</span></button>
+<button class="service" data-app="community" data-name="커뮤니티 community 게시판"><span class="arrow">↗</span><span class="service-icon">🗂️</span><h3>커뮤니티</h3><p>게시글을 작성하고 다양한 주제로 소통</p><span class="tag">COMMUNITY</span></button>
+<button class="service" data-app="minecraft" data-name="마인크래프트 minecraft 서버 게임"><span class="arrow">↗</span><span class="service-icon">🧱</span><h3>Minecraft 멀티</h3><p>직접 서버를 만들거나 공개 서버에 접속</p><span class="tag">GAMING</span></button>
 <div class="empty" id="emptyState">검색 결과가 없습니다.</div>
 </section>
 <section class="lower">
@@ -38,7 +38,7 @@ setTheme(localStorage.getItem('minhub-theme')||'dark');
 toggle.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
 search.addEventListener('input',()=>{let q=search.value.trim().toLocaleLowerCase();let n=0;cards.forEach(c=>{let show=c.dataset.name.toLocaleLowerCase().includes(q);c.hidden=!show;if(show)n++;});empty.style.display=n?'none':'block';});
 function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),2400);}
-cards.forEach(c=>c.addEventListener('click',()=>notify(c.querySelector('h3').textContent+' 서비스 주소 연결이 필요합니다.')));
+cards.forEach(c=>c.addEventListener('click',()=>{location.href='service.html?app='+encodeURIComponent(c.dataset.app)}));
 document.getElementById('allServices').addEventListener('click',()=>{document.querySelector('.section-head').scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('accountBtn').addEventListener('click',()=>notify('통합 계정 기능은 다음 단계에서 연결합니다.'));
 </script>
