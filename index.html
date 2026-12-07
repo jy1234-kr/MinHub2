@@ -1,100 +1,150 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a1220"><meta name="description" content="MinHub 2 — 하나의 허브에서 다양한 서비스를 이용하세요.">
-<title>MinHub 2 — 홈</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101317">
+<title>MinHub 2</title>
 <style>
-:root{font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;color-scheme:dark;--bg:#080f1d;--surface:#101b2d;--card:#142238;--card2:#1a2b44;--line:#263a55;--text:#eff5ff;--muted:#91a5c1;--accent:#70adff;--blue:#347de5;--green:#43c99a;--shadow:0 18px 48px #0003}
-:root[data-theme=light]{color-scheme:light;--bg:#f3f6fb;--surface:#fff;--card:#fff;--card2:#edf3fb;--line:#dce5f1;--text:#142238;--muted:#667891;--accent:#286ed2;--blue:#286ed2;--shadow:0 14px 35px #18345b12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}button,input{font:inherit}button{cursor:pointer}.shell{max-width:1500px;margin:auto;min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
-.sidebar{position:sticky;top:0;height:100vh;padding:25px 17px;border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 8px 30px;font-size:19px;font-weight:900;letter-spacing:-.6px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#78bcff,#3475db);display:grid;place-items:center;color:white;box-shadow:0 7px 20px #3477df44}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:2px}.nav-label{padding:10px 10px 8px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.5px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--muted);text-align:left;font-size:12px;font-weight:650}.nav button.active,.nav button:hover{background:var(--card2);border-color:var(--line);color:var(--text)}.nav .ni{width:22px;text-align:center;font-size:16px}.side-bottom{margin-top:auto}.side-card{padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--card)}.side-card strong{font-size:11px}.side-card p{font-size:10px;line-height:1.6;color:var(--muted);margin:6px 0 10px}.side-card a{font-size:10px;color:var(--accent);text-decoration:none}
-main{min-width:0;padding:24px clamp(17px,3.5vw,48px) 40px}.topbar{display:flex;align-items:center;gap:12px;margin-bottom:27px}.mobile-brand{display:none;font-weight:850}.top-actions{margin-left:auto;display:flex;align-items:center;gap:9px}.icon-btn,.profile{height:40px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px}.icon-btn{width:40px;font-size:17px}.profile{padding:0 13px;font-size:11px;font-weight:700}.breadcrumb{font-size:11px;color:var(--muted)}.hero{position:relative;overflow:hidden;padding:clamp(25px,4.5vw,45px);border:1px solid var(--line);border-radius:25px;background:radial-gradient(ellipse at 85% 12%,#347de533,transparent 38%),linear-gradient(130deg,var(--surface),var(--card));box-shadow:var(--shadow)}.eyebrow{font-size:10px;color:var(--accent);font-weight:850;letter-spacing:2px}.hero h1{font-size:clamp(32px,4.8vw,48px);line-height:1.13;letter-spacing:-1.8px;margin:13px 0 10px}.hero p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}.hero-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:25px}.search{height:46px;max-width:440px;min-width:220px;flex:1;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--line);background:var(--bg);border-radius:13px}.search input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:12px}.search input::placeholder{color:var(--muted)}.search kbd{font-size:9px;color:var(--muted);border:1px solid var(--line);padding:3px 5px;border-radius:5px}.primary{height:46px;padding:0 16px;border:0;border-radius:13px;background:var(--blue);color:#fff;font-size:11px;font-weight:800}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:31px 2px 14px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.4px}.section-head p{font-size:10px;color:var(--muted);margin:5px 0 0}.text-link{border:0;background:transparent;color:var(--accent);font-size:10px;font-weight:750}.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.service{position:relative;display:flex;flex-direction:column;min-height:184px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);text-align:left;transition:transform .18s,border-color .18s,background .18s}.service:hover{transform:translateY(-3px);border-color:var(--accent);background:var(--card2)}.service .arrow{position:absolute;right:17px;top:17px;color:var(--muted);font-size:16px}.service-icon{width:43px;height:43px;border-radius:14px;background:var(--card2);display:grid;place-items:center;font-size:21px;margin-bottom:17px}.service h3{font-size:14px;margin:0 0 6px}.service p{font-size:10px;line-height:1.6;color:var(--muted);margin:0}.service-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px}.tag{font-size:8px;font-weight:850;letter-spacing:1px;color:var(--accent)}.ready{font-size:9px;color:var(--muted)}.ready:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#e3aa52;margin-right:5px;vertical-align:1px}.empty{display:none;padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px;grid-column:1/-1;font-size:12px}
-.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);gap:14px;margin-top:22px}.panel{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:18px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.panel-head h3{font-size:12px;margin:0}.panel-head span{font-size:9px;color:var(--muted)}.activity{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line)}.activity:first-of-type{border-top:0}.activity-icon{width:34px;height:34px;border-radius:11px;background:var(--card2);display:grid;place-items:center;font-size:15px}.activity strong{font-size:10px;display:block}.activity small{font-size:9px;color:var(--muted)}.activity time{margin-left:auto;font-size:9px;color:var(--muted)}.status-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:10px}.status-row:first-of-type{border-top:0}.ok{color:var(--green);font-size:9px}.pending{color:#d8a454;font-size:9px}.ok:before,.pending:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;background:currentColor;vertical-align:1px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.stat b{display:block;font-size:18px;letter-spacing:-.5px}.stat span{font-size:9px;color:var(--muted)}footer{display:flex;justify-content:space-between;gap:12px;margin-top:26px;color:var(--muted);font-size:9px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:11px 15px;border-radius:11px;font-size:11px;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
-.auth-overlay{position:fixed;inset:0;z-index:20;background:#030812cc;display:none;align-items:center;justify-content:center;padding:16px}
-.auth-overlay.open{display:flex}.auth-box{width:min(100%,420px);background:var(--surface);border:1px solid var(--line);padding:24px;box-shadow:0 25px 80px #0008}
-.auth-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.auth-head h2{font-size:19px;margin:0}.auth-close{border:1px solid var(--line);background:var(--card);color:var(--text);width:34px;height:34px}
-.auth-tabs{display:flex;gap:7px;margin-bottom:15px}.auth-tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:12px}.auth-tabs button.active{background:var(--card2);color:var(--text);border-color:var(--accent)}
-.auth-form input{width:100%;height:43px;margin:6px 0;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none;font-size:12px}.auth-form input:focus{border-color:var(--accent)}.auth-submit{width:100%;height:43px;margin-top:10px;border:0;background:var(--blue);color:white;font-size:12px;font-weight:800}.auth-message{min-height:22px;margin:10px 0 0;color:#e6b56e;font-size:11px;line-height:1.5}.auth-note{font-size:10px;color:var(--muted);line-height:1.6;margin:10px 0}.recovery-box{padding:12px;background:var(--bg);border:1px dashed var(--accent);font-size:12px;overflow-wrap:anywhere;user-select:all}.auth-account{font-size:13px;line-height:1.7}.auth-secondary{width:100%;margin-top:10px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px}
-
-@media(max-width:1100px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{grid-template-columns:215px minmax(0,1fr)}}
-@media(max-width:760px){.shell{display:block}.sidebar{display:none}main{padding:15px 14px 30px}.mobile-brand{display:block}.topbar{margin-bottom:19px}.breadcrumb{display:none}.hero{border-radius:20px}.hero h1{font-size:36px}.dashboard-grid{grid-template-columns:1fr}.service{min-height:170px}}
-@media(max-width:450px){.profile{display:none}.service-grid{gap:9px}.service{padding:14px;min-height:165px}.service-icon{margin-bottom:13px}.service h3{font-size:13px}.service p{font-size:9px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:16px}footer{flex-direction:column}}
+:root{color-scheme:dark;--bg:#101317;--panel:#181d23;--panel2:#20262e;--line:#343c46;--text:#e8edf2;--muted:#9aa5b1;--accent:#83b8ff;--button:#315f91}
+:root[data-theme="light"]{color-scheme:light;--bg:#f1f3f5;--panel:#fff;--panel2:#e9edf1;--line:#cbd2d9;--text:#171b20;--muted:#59636e;--accent:#245f9d;--button:#285d91}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+header{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(20px,calc((100vw - 1120px)/2));gap:22px;background:var(--panel)}
+.brand{font-size:19px;font-weight:850;letter-spacing:-.6px;white-space:nowrap}.brand span{color:var(--accent)}
+nav{display:flex;gap:5px;align-items:center}
+nav a{color:var(--muted);font-size:12px;text-decoration:none;padding:9px 10px}
+nav a:hover{color:var(--text);background:var(--panel2)}
+.actions{margin-left:auto;display:flex;gap:7px}
+.actions button{height:34px;padding:0 13px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:11px}
+.actions .signup{background:var(--button);border-color:var(--button);color:#fff}
+main{max-width:1120px;margin:0 auto;padding:48px 20px 60px}
+.intro{padding-bottom:28px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:1.8px}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;margin:12px 0 8px}
+.intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}
+.section-title h2{font-size:15px;margin:0}
+.section-title span{font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.service{min-height:155px;padding:17px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-align:left;display:flex;flex-direction:column;gap:10px;border-radius:2px}
+.service:hover{border-color:var(--accent);background:var(--panel2)}
+.symbol{font-size:22px;line-height:1}
+.service strong{font-size:14px}
+.service p{font-size:11px;color:var(--muted);line-height:1.55;margin:0}
+.service .open{margin-top:auto;color:var(--accent);font-size:10px}
+footer{max-width:1120px;margin:0 auto;padding:0 20px 24px;color:var(--muted);font-size:10px}
+.overlay{display:none;position:fixed;inset:0;z-index:10;background:#000b;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.dialog{width:min(100%,390px);padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:2px}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.dialog h2{font-size:18px;margin:0}
+.close{width:30px;height:30px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:18px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font-size:12px}
+.tabs button.active{border-color:var(--accent);color:var(--text)}
+form input{display:block;width:100%;height:42px;margin:8px 0;padding:0 11px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--text);font-size:12px;outline:none}
+form input:focus{border-color:var(--accent)}
+.submit,.secondary{width:100%;height:40px;margin-top:8px;border:1px solid var(--button);border-radius:2px;background:var(--button);color:#fff;font-size:12px;font-weight:700}
+.secondary{background:transparent;border-color:var(--line);color:var(--text)}
+.message{min-height:20px;color:#e3b36c;font-size:11px;line-height:1.5;margin:10px 0 0}
+.note{font-size:10px;color:var(--muted);line-height:1.6}
+.recovery{padding:12px;background:var(--bg);border:1px dashed var(--accent);font-size:12px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:760px){header{padding:0 14px;gap:10px}nav{display:none}main{padding:32px 14px 45px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service{min-height:145px;padding:14px}}
+@media(max-width:360px){.brand{font-size:16px}.actions button{padding:0 9px}.grid{gap:7px}}
 </style>
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar">
-<div class="brand"><div class="logo">M</div><div>MinHub <small>ONE PLACE · MANY SERVICES</small></div></div>
-<div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active" data-target="home"><span class="ni">⌂</span>대시보드</button><button data-app="chat"><span class="ni">▤</span>채팅</button><button data-app="mintube"><span class="ni">▶</span>MinTube</button><button data-app="community"><span class="ni">▦</span>커뮤니티</button><button data-app="minecraft"><span class="ni">▧</span>Minecraft 멀티</button><button data-app="minworld"><span class="ni">▦</span>MinWorld</button></nav>
-<div class="side-bottom"><div class="side-card"><strong>MinHub 2</strong><p>여러 서비스를 하나의 공간에서 관리하는 통합 허브입니다.</p><a href="https://github.com/jy1234-kr/MinHub2" target="_blank" rel="noopener">프로젝트 저장소 ↗</a></div></div>
-</aside>
-<main>
-<header class="topbar"><div class="mobile-brand">M MinHub 2</div><div class="breadcrumb">WORKSPACE　/　DASHBOARD</div><div class="top-actions"><button class="icon-btn" id="themeToggle" aria-label="테마 전환" title="테마 전환">☼</button><button class="profile" id="accountBtn">계정 설정</button></div></header>
-<section class="hero"><div class="eyebrow">YOUR DIGITAL WORKSPACE</div><h1>모든 서비스,<br>한곳에서 시작하세요.</h1><p>MinHub 2는 자주 사용하는 서비스를 하나의 대시보드로 연결합니다.<br>원하는 서비스를 선택해 작업을 이어가세요.</p><div class="hero-row"><label class="search"><span>⌕</span><input id="serviceSearch" type="search" placeholder="서비스 또는 기능 검색..." autocomplete="off"><kbd>/</kbd></label><button class="primary" id="browseBtn">서비스 둘러보기 ↗</button></div></section>
-<div class="section-head"><div><h2>내 서비스</h2><p>MinHub에서 이용할 수 있는 서비스 바로가기</p></div><button class="text-link" id="clearSearch">전체 보기 ↗</button></div>
-<section class="service-grid" id="serviceGrid">
-<button class="service" data-app="chat" data-name="채팅 chat messenger 대화 메시지"><span class="arrow">↗</span><span class="service-icon">💬</span><h3>채팅</h3><p>친구 및 사용자와 실시간으로 대화하는 커뮤니케이션 공간</p><div class="service-foot"><span class="tag">COMMUNICATION</span><span class="ready">준비 중</span></div></button>
-<button class="service" data-app="mintube" data-name="mintube 유튜브 youtube video 영상"><span class="arrow">↗</span><span class="service-icon">▶️</span><h3>MinTube</h3><p>영상 검색과 시청을 위한 Youtube.js 기반 서비스</p><div class="service-foot"><span class="tag">VIDEO</span><span class="ready">준비 중</span></div></button>
-<button class="service" data-app="community" data-name="커뮤니티 community 게시판 글"><span class="arrow">↗</span><span class="service-icon">🗂️</span><h3>커뮤니티</h3><p>게시글을 작성하고 다양한 주제로 소통하는 공간</p><div class="service-foot"><span class="tag">COMMUNITY</span><span class="ready">준비 중</span></div></button>
-<button class="service" data-app="minecraft" data-name="마인크래프트 minecraft 멀티 서버 게임"><span class="arrow">↗</span><span class="service-icon">🧱</span><h3>Minecraft 멀티</h3><p>서버를 등록하고 공개 서버를 찾아 접속하는 공간</p><div class="service-foot"><span class="tag">GAMING</span><span class="ready">준비 중</span></div></button>\n<button class="service" data-app="minworld" data-name="민월드 minworld 블록 월드 게임 멀티플레이"><span class="arrow">↗</span><span class="service-icon">🌍</span><h3>MinWorld</h3><p>브라우저에서 월드를 만들고 초대 링크로 함께 플레이하는 공간</p><div class="service-foot"><span class="tag">MINHUB WORLD</span><span class="ready">서비스 열기</span></div></button>
-<div class="empty" id="emptyState">검색 결과가 없습니다.</div>
-</section>
-<section class="dashboard-grid">
-<div class="panel"><div class="panel-head"><h3>최근 활동</h3><span>ACTIVITY</span></div><div class="activity"><span class="activity-icon">✨</span><div><strong>MinHub 2 대시보드에 오신 것을 환영합니다</strong><small>통합 워크스페이스</small></div><time>NOW</time></div><div class="activity"><span class="activity-icon">🧩</span><div><strong>4개의 서비스 메뉴가 준비되었습니다</strong><small>채팅 · MinTube · 커뮤니티 · Minecraft</small></div><time>NEW</time></div><div class="stats"><div class="stat"><b>05</b><span>서비스 메뉴</span></div><div class="stat"><b>02</b><span>테마 모드</span></div><div class="stat"><b>01</b><span>통합 허브</span></div></div></div>
-<div class="panel"><div class="panel-head"><h3>시스템 상태</h3><span>SERVICE STATUS</span></div><div class="status-row"><span>MinHub 메인 허브</span><span class="ok">UI 활성</span></div><div class="status-row"><span>채팅 / MinTube</span><span class="pending">연결 대기</span></div><div class="status-row"><span>커뮤니티</span><span class="pending">연결 대기</span></div><div class="status-row"><span>Minecraft 멀티</span><span class="pending">연결 대기</span></div><div class="status-row"><span>MinWorld</span><span class="ok">독립 서비스 연결</span></div></div>
-</section>
-<footer><span>© 2026 MinHub 2</span><span>One hub. Many possibilities.</span></footer>
-</main>
-</div>
-<div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
- <section class="auth-box">
-  <div class="auth-head"><h2 id="authTitle">MinHub 계정</h2><button class="auth-close" id="authClose" aria-label="닫기">×</button></div>
-  <div id="authForms">
-   <div class="auth-tabs"><button type="button" id="loginTab" class="active">로그인</button><button type="button" id="signupTab">회원가입</button></div>
-   <form class="auth-form" id="loginForm"><input name="username" autocomplete="username" placeholder="아이디" required maxlength="20"><input name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required maxlength="72"><button class="auth-submit">로그인</button></form>
-   <form class="auth-form" id="signupForm" hidden><input name="username" autocomplete="username" placeholder="아이디 (영문 소문자·숫자·_ / 4~20자)" required minlength="4" maxlength="20"><input name="nickname" placeholder="닉네임 (2~12자)" required minlength="2" maxlength="12"><input name="password" type="password" autocomplete="new-password" placeholder="비밀번호 (8~72자)" required minlength="8" maxlength="72"><button class="auth-submit">계정 만들기</button></form>
+<header>
+  <div class="brand">Min<span>Hub</span> 2</div>
+  <nav aria-label="주요 서비스">
+    <a href="#services">서비스</a>
+    <a href="/go/chat">채팅</a>
+    <a href="/go/tube">MinTube</a>
+    <a href="/go/community">커뮤니티</a>
+    <a href="/go/minworld">MinWorld</a>
+  </nav>
+  <div class="actions">
+    <button id="loginOpen" type="button">로그인</button>
+    <button id="signupOpen" class="signup" type="button">회원가입</button>
+    <button id="themeToggle" type="button" aria-label="테마 전환">테마</button>
   </div>
-  <div id="authSignedIn" hidden><p class="auth-account" id="authAccountName"></p><button class="auth-secondary" id="logoutButton">로그아웃</button></div>
-  <div id="recoveryPanel" hidden><p class="auth-note">계정 복구 코드입니다. 이 코드는 다시 표시되지 않으므로 안전한 곳에 저장하세요.</p><div class="recovery-box" id="recoveryCode"></div><button class="auth-secondary" id="copyRecovery">복구 코드 복사</button><button class="auth-submit" id="recoveryDone">확인</button></div>
-  <p class="auth-message" id="authMessage" role="status"></p>
-  <p class="auth-note">MinHub 통합 계정은 MinCommunity의 기존 계정 데이터베이스를 사용합니다.</p>
- </section>
+</header>
+<main>
+  <section class="intro">
+    <div class="kicker">MINHUB 2 / HOME</div>
+    <h1>MinHub 2</h1>
+    <p>필요한 서비스를 선택하세요.</p>
+  </section>
+  <div class="section-title" id="services"><h2>서비스</h2><span>4 SERVICES</span></div>
+  <section class="grid">
+    <button class="service" data-app="chat" type="button"><span class="symbol">▤</span><strong>채팅</strong><p>실시간 메시지와 사진 공유</p><span class="open">열기 →</span></button>
+    <button class="service" data-app="tube" type="button"><span class="symbol">▶</span><strong>MinTube</strong><p>웹에서 영상 검색 및 시청</p><span class="open">열기 →</span></button>
+    <button class="service" data-app="community" type="button"><span class="symbol">▦</span><strong>커뮤니티</strong><p>게시글과 주제별 소통</p><span class="open">열기 →</span></button>
+    <button class="service" data-app="minworld" type="button"><span class="symbol">▧</span><strong>MinWorld</strong><p>브라우저 기반 월드 생성과 멀티플레이</p><span class="open">열기 →</span></button>
+  </section>
+</main>
+<footer>© 2026 MinHub 2</footer>
+
+<div class="overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <section class="dialog">
+    <div class="dialog-head"><h2 id="authTitle">MinHub 계정</h2><button class="close" id="authClose" type="button" aria-label="닫기">×</button></div>
+    <div id="authForms">
+      <div class="tabs"><button id="loginTab" class="active" type="button">로그인</button><button id="signupTab" type="button">회원가입</button></div>
+      <form id="loginForm"><input name="username" autocomplete="username" placeholder="아이디" maxlength="20" required><input name="password" type="password" autocomplete="current-password" placeholder="비밀번호" maxlength="72" required><button class="submit" type="submit">로그인</button></form>
+      <form id="signupForm" hidden><input name="username" autocomplete="username" placeholder="아이디 (영문 소문자·숫자·_ / 4~20자)" minlength="4" maxlength="20" required><input name="nickname" placeholder="닉네임 (2~12자)" minlength="2" maxlength="12" required><input name="password" type="password" autocomplete="new-password" placeholder="비밀번호 (8~72자)" minlength="8" maxlength="72" required><button class="submit" type="submit">회원가입</button></form>
+    </div>
+    <div id="signedIn" hidden><p id="accountInfo" class="note"></p><button id="logout" class="secondary" type="button">로그아웃</button></div>
+    <div id="recoveryPanel" hidden><p class="note">복구 코드를 안전한 곳에 저장하세요. 다시 표시되지 않습니다.</p><div class="recovery" id="recoveryCode"></div><button id="copyRecovery" class="secondary" type="button">복구 코드 복사</button><button id="recoveryDone" class="submit" type="button">확인</button></div>
+    <p class="message" id="authMessage" role="status"></p>
+  </section>
 </div>
-
-<div class="toast" id="toast" role="status"></div>
 <script>
-const root=document.documentElement,toggle=document.getElementById('themeToggle'),search=document.getElementById('serviceSearch'),cards=[...document.querySelectorAll('.service')],empty=document.getElementById('emptyState'),toast=document.getElementById('toast');
-function setTheme(t){root.dataset.theme=t;localStorage.setItem('minhub-theme',t);toggle.textContent=t==='dark'?'☼':'☾'}
-setTheme(localStorage.getItem('minhub-theme')||'dark');toggle.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
-function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),2300)}
-function go(app){const target=app==='mintube'?'tube':app;location.href='/go/'+encodeURIComponent(target)}
-cards.forEach(c=>c.addEventListener('click',()=>go(c.dataset.app)));
-document.querySelectorAll('[data-app]').forEach(b=>{if(!b.classList.contains('service'))b.addEventListener('click',()=>go(b.dataset.app))});
-search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase();let n=0;cards.forEach(c=>{const show=c.dataset.name.toLocaleLowerCase().includes(q);c.hidden=!show;if(show)n++});empty.style.display=n?'none':'block'});
-document.getElementById('clearSearch').addEventListener('click',()=>{search.value='';search.dispatchEvent(new Event('input'))});
-document.getElementById('browseBtn').addEventListener('click',()=>document.getElementById('serviceGrid').scrollIntoView({behavior:'smooth',block:'start'}));
-
-const authOverlay=document.getElementById('authOverlay'),authMessage=document.getElementById('authMessage');
-const loginForm=document.getElementById('loginForm'),signupForm=document.getElementById('signupForm');
-const authForms=document.getElementById('authForms'),authSignedIn=document.getElementById('authSignedIn'),recoveryPanel=document.getElementById('recoveryPanel');
+const $=id=>document.getElementById(id);
+const overlay=$('authOverlay'),message=$('authMessage');
 let currentUser=null;
-function authTab(which){document.getElementById('loginTab').classList.toggle('active',which==='login');document.getElementById('signupTab').classList.toggle('active',which==='signup');loginForm.hidden=which!=='login';signupForm.hidden=which!=='signup';authMessage.textContent='';}
-function openAuth(){authOverlay.classList.add('open');authForms.hidden=false;authSignedIn.hidden=true;recoveryPanel.hidden=true;authTab('login');if(currentUser){authForms.hidden=true;authSignedIn.hidden=false;document.getElementById('authAccountName').textContent=currentUser.nickname+' ('+currentUser.username+') 로그인됨';}}
-function closeAuth(){authOverlay.classList.remove('open');}
-async function refreshAccount(){try{const r=await fetch('/api/me',{credentials:'same-origin',cache:'no-store'});const j=await r.json();currentUser=j.user||null;document.getElementById('accountBtn').textContent=currentUser?currentUser.nickname+' · 계정':'계정 로그인';}catch{document.getElementById('accountBtn').textContent='계정 로그인';}}
-document.getElementById('accountBtn').addEventListener('click',openAuth);
-document.getElementById('authClose').addEventListener('click',closeAuth);
-authOverlay.addEventListener('click',e=>{if(e.target===authOverlay)closeAuth()});
-document.getElementById('loginTab').addEventListener('click',()=>authTab('login'));
-document.getElementById('signupTab').addEventListener('click',()=>authTab('signup'));
-loginForm.addEventListener('submit',async e=>{e.preventDefault();authMessage.textContent='로그인 확인 중...';const f=new FormData(loginForm);try{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:f.get('username'),password:f.get('password')})});const j=await r.json();if(!r.ok)throw new Error(j.error||'로그인에 실패했습니다.');await refreshAccount();const next=new URLSearchParams(location.search).get('next');if(next&&next.startsWith('/go/')){location.href=next;return;}openAuth();}catch(err){authMessage.textContent=err.message;}});
-signupForm.addEventListener('submit',async e=>{e.preventDefault();authMessage.textContent='계정을 생성하고 있습니다...';const f=new FormData(signupForm);try{const r=await fetch('/api/signup',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:f.get('username'),nickname:f.get('nickname'),password:f.get('password')})});const j=await r.json();if(!r.ok)throw new Error(j.error||'회원가입에 실패했습니다.');await refreshAccount();authForms.hidden=true;authSignedIn.hidden=true;recoveryPanel.hidden=false;document.getElementById('recoveryCode').textContent=j.recoveryCode||'복구 코드 발급 실패 — 계정 설정에서 확인하세요.';authMessage.textContent='회원가입이 완료되었습니다.';signupForm.reset();}catch(err){authMessage.textContent=err.message;}});
-document.getElementById('logoutButton').addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST',credentials:'same-origin'});currentUser=null;await refreshAccount();openAuth();authMessage.textContent='로그아웃되었습니다.';}catch{authMessage.textContent='로그아웃에 실패했습니다.';}});
-document.getElementById('copyRecovery').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('recoveryCode').textContent);authMessage.textContent='복구 코드를 복사했습니다.';}catch{authMessage.textContent='복사할 수 없습니다. 코드를 직접 저장하세요.';}});
-document.getElementById('recoveryDone').addEventListener('click',()=>{recoveryPanel.hidden=true;authSignedIn.hidden=false;if(currentUser)document.getElementById('authAccountName').textContent=currentUser.nickname+' ('+currentUser.username+') 로그인됨';authMessage.textContent='';});
+function showAuth(tab){
+  overlay.classList.add('open');
+  $('authForms').hidden=false;$('signedIn').hidden=true;$('recoveryPanel').hidden=true;
+  message.textContent='';
+  if(currentUser){$('authForms').hidden=true;$('signedIn').hidden=false;$('accountInfo').textContent=currentUser.nickname+' ('+currentUser.username+') 로그인됨';return;}
+  setTab(tab);
+}
+function setTab(tab){
+  $('loginTab').classList.toggle('active',tab==='login');$('signupTab').classList.toggle('active',tab==='signup');
+  $('loginForm').hidden=tab!=='login';$('signupForm').hidden=tab!=='signup';message.textContent='';
+}
+async function refreshAccount(){
+  try{const r=await fetch('/api/me',{credentials:'same-origin',cache:'no-store'});const data=await r.json();currentUser=data.user||null;
+    $('loginOpen').textContent=currentUser?'계정':'로그인';
+    $('signupOpen').hidden=!!currentUser;
+  }catch{$('loginOpen').textContent='로그인';}
+}
+$('loginOpen').addEventListener('click',()=>showAuth('login'));
+$('signupOpen').addEventListener('click',()=>showAuth('signup'));
+$('authClose').addEventListener('click',()=>overlay.classList.remove('open'));
+overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('open')});
+$('loginTab').addEventListener('click',()=>setTab('login'));
+$('signupTab').addEventListener('click',()=>setTab('signup'));
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();message.textContent='로그인 확인 중...';const f=new FormData(e.currentTarget);
+  try{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:f.get('username'),password:f.get('password')})});const j=await r.json();if(!r.ok)throw Error(j.error||'로그인에 실패했습니다.');await refreshAccount();const next=new URLSearchParams(location.search).get('next');if(next&&next.startsWith('/go/')){location.href=next;return;}showAuth('login');}catch(err){message.textContent=err.message;}
+});
+$('signupForm').addEventListener('submit',async e=>{
+  e.preventDefault();message.textContent='회원가입 처리 중...';const f=new FormData(e.currentTarget);
+  try{const r=await fetch('/api/signup',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:f.get('username'),nickname:f.get('nickname'),password:f.get('password')})});const j=await r.json();if(!r.ok)throw Error(j.error||'회원가입에 실패했습니다.');await refreshAccount();$('authForms').hidden=true;$('recoveryPanel').hidden=false;$('recoveryCode').textContent=j.recoveryCode||'복구 코드를 발급하지 못했습니다.';message.textContent='회원가입이 완료되었습니다.';e.currentTarget.reset();}catch(err){message.textContent=err.message;}
+});
+$('logout').addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST',credentials:'same-origin'});currentUser=null;await refreshAccount();showAuth('login');message.textContent='로그아웃되었습니다.';}catch{message.textContent='로그아웃에 실패했습니다.';}});
+$('copyRecovery').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('recoveryCode').textContent);message.textContent='복구 코드를 복사했습니다.';}catch{message.textContent='코드를 직접 복사해 저장하세요.';}});
+$('recoveryDone').addEventListener('click',()=>{ $('recoveryPanel').hidden=true;showAuth('login'); });
+document.querySelectorAll('[data-app]').forEach(el=>el.addEventListener('click',()=>{location.href='/go/'+el.dataset.app;}));
+$('themeToggle').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;localStorage.setItem('minhub-theme',next);});
+document.documentElement.dataset.theme=localStorage.getItem('minhub-theme')||'dark';
+document.addEventListener('keydown',e=>{if(e.key==='Escape')overlay.classList.remove('open')});
 refreshAccount();
-
-document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}if(e.key==='Escape'){search.blur();search.value='';search.dispatchEvent(new Event('input'))}});
 </script>
-</body></html>
+</body>
+</html>
