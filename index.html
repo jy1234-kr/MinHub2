@@ -70,6 +70,7 @@ form input:focus{border-color:var(--accent)}
   <div class="actions">
     <button id="loginOpen" type="button">로그인</button>
     <button id="signupOpen" class="signup" type="button">회원가입</button>
+    <button id="adminOpen" type="button" hidden>어드민</button>
     <button id="themeToggle" type="button" aria-label="테마 전환">테마</button>
   </div>
 </header>
@@ -86,6 +87,12 @@ form input:focus{border-color:var(--accent)}
     <button class="service" data-app="community" type="button"><span class="symbol">▦</span><strong>커뮤니티</strong><p>게시글과 주제별 소통</p><span class="open">열기 →</span></button>
     <button class="service" data-app="minworld" type="button"><span class="symbol">▧</span><strong>MinWorld</strong><p>브라우저 기반 월드 생성과 멀티플레이</p><span class="open">열기 →</span></button>
   </section>
+  <section id="adminPanel" hidden style="margin-top:34px;border:1px solid var(--line);background:var(--panel);padding:18px">
+    <div class="section-title" style="margin:0 0 14px"><h2>어드민 · 계정 관리</h2><div><button id="adminRefresh" type="button" style="background:transparent;border:1px solid var(--line);color:var(--text);padding:7px 10px">새로고침</button><button id="adminClose" type="button" style="background:transparent;border:1px solid var(--line);color:var(--text);padding:7px 10px">닫기</button></div></div>
+    <p class="note">회원 목록과 비밀번호 재설정을 관리합니다. 비밀번호 변경 시 해당 계정의 모든 로그인 세션이 종료됩니다.</p>
+    <div id="adminMessage" class="message" role="status"></div>
+    <div id="adminUsers"></div>
+  </section>
 </main>
 <footer>© 2026 MinHub 2</footer>
 
@@ -97,20 +104,21 @@ form input:focus{border-color:var(--accent)}
       <form id="loginForm"><input name="username" autocomplete="username" placeholder="아이디" maxlength="20" required><input name="password" type="password" autocomplete="current-password" placeholder="비밀번호" maxlength="72" required><button class="submit" type="submit">로그인</button></form>
       <form id="signupForm" hidden><input name="username" autocomplete="username" placeholder="아이디 (영문 소문자·숫자·_ / 4~20자)" minlength="4" maxlength="20" required><input name="nickname" placeholder="닉네임 (2~12자)" minlength="2" maxlength="12" required><input name="password" type="password" autocomplete="new-password" placeholder="비밀번호 (8~72자)" minlength="8" maxlength="72" required><button class="submit" type="submit">회원가입</button></form>
     </div>
-    <div id="signedIn" hidden><p id="accountInfo" class="note"></p><button id="logout" class="secondary" type="button">로그아웃</button></div>
-    <div id="recoveryPanel" hidden><p class="note">복구 코드를 안전한 곳에 저장하세요. 다시 표시되지 않습니다.</p><div class="recovery" id="recoveryCode"></div><button id="copyRecovery" class="secondary" type="button">복구 코드 복사</button><button id="recoveryDone" class="submit" type="button">확인</button></div>
+    <div id="signedIn" hidden><p id="accountInfo" class="note"></p><button id="logout" class="secondary" type="button">로그아웃</button>
+      <div id="bootstrapBox" hidden><p class="note">최초 관리자 등록이 필요합니다. 제공된 1회용 등록 키를 입력하세요.</p><input id="bootstrapKey" autocomplete="off" placeholder="관리자 등록 키"><button id="bootstrapSubmit" class="submit" type="button">관리자 등록</button></div>
+    </div>
     <p class="message" id="authMessage" role="status"></p>
   </section>
 </div>
 <script>
 const $=id=>document.getElementById(id);
 const overlay=$('authOverlay'),message=$('authMessage');
-let currentUser=null;
+let currentUser=null, isAdmin=false, bootstrapAvailable=false;
 function showAuth(tab){
   overlay.classList.add('open');
-  $('authForms').hidden=false;$('signedIn').hidden=true;$('recoveryPanel').hidden=true;
+  $('authForms').hidden=false;$('signedIn').hidden=true;
   message.textContent='';
-  if(currentUser){$('authForms').hidden=true;$('signedIn').hidden=false;$('accountInfo').textContent=currentUser.nickname+' ('+currentUser.username+') 로그인됨';return;}
+  if(currentUser){$('authForms').hidden=true;$('signedIn').hidden=false;$('accountInfo').textContent=currentUser.nickname+' ('+currentUser.username+') 로그인됨';$('bootstrapBox').hidden=!bootstrapAvailable;return;}
   setTab(tab);
 }
 function setTab(tab){
@@ -118,10 +126,15 @@ function setTab(tab){
   $('loginForm').hidden=tab!=='login';$('signupForm').hidden=tab!=='signup';message.textContent='';
 }
 async function refreshAccount(){
-  try{const r=await fetch('/api/me',{credentials:'same-origin',cache:'no-store'});const data=await r.json();currentUser=data.user||null;
+  try{
+    const r=await fetch('/api/me',{credentials:'same-origin',cache:'no-store'});const data=await r.json();currentUser=data.user||null;
+    const a=await fetch('/api/admin/status',{credentials:'same-origin',cache:'no-store'});const status=await a.json();
+    isAdmin=!!status.isAdmin;bootstrapAvailable=!!status.bootstrapAvailable;
+    $('adminOpen').hidden=!isAdmin;
     $('loginOpen').textContent=currentUser?'계정':'로그인';
     $('signupOpen').hidden=!!currentUser;
-  }catch{$('loginOpen').textContent='로그인';}
+    $('bootstrapBox').hidden=!bootstrapAvailable;
+  }catch{$('loginOpen').textContent='로그인';$('adminOpen').hidden=true;}
 }
 $('loginOpen').addEventListener('click',()=>showAuth('login'));
 $('signupOpen').addEventListener('click',()=>showAuth('signup'));
@@ -135,11 +148,32 @@ $('loginForm').addEventListener('submit',async e=>{
 });
 $('signupForm').addEventListener('submit',async e=>{
   e.preventDefault();message.textContent='회원가입 처리 중...';const f=new FormData(e.currentTarget);
-  try{const r=await fetch('/api/signup',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:f.get('username'),nickname:f.get('nickname'),password:f.get('password')})});const j=await r.json();if(!r.ok)throw Error(j.error||'회원가입에 실패했습니다.');await refreshAccount();$('authForms').hidden=true;$('recoveryPanel').hidden=false;$('recoveryCode').textContent=j.recoveryCode||'복구 코드를 발급하지 못했습니다.';message.textContent='회원가입이 완료되었습니다.';e.currentTarget.reset();}catch(err){message.textContent=err.message;}
+  try{const r=await fetch('/api/signup',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:f.get('username'),nickname:f.get('nickname'),password:f.get('password')})});const j=await r.json();if(!r.ok)throw Error(j.error||'회원가입에 실패했습니다.');await refreshAccount();$('authForms').hidden=true;$('signedIn').hidden=false;$('accountInfo').textContent=(currentUser?.nickname||'회원')+' ('+(currentUser?.username||'')+') 로그인됨';$('bootstrapBox').hidden=!bootstrapAvailable;message.textContent='회원가입이 완료되었습니다.';e.currentTarget.reset();}catch(err){message.textContent=err.message;}
 });
 $('logout').addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST',credentials:'same-origin'});currentUser=null;await refreshAccount();showAuth('login');message.textContent='로그아웃되었습니다.';}catch{message.textContent='로그아웃에 실패했습니다.';}});
-$('copyRecovery').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('recoveryCode').textContent);message.textContent='복구 코드를 복사했습니다.';}catch{message.textContent='코드를 직접 복사해 저장하세요.';}});
-$('recoveryDone').addEventListener('click',()=>{ $('recoveryPanel').hidden=true;showAuth('login'); });
+$('bootstrapSubmit').addEventListener('click',async()=>{
+  const key=$('bootstrapKey').value.trim();if(!key){message.textContent='관리자 등록 키를 입력하세요.';return;}
+  try{const r=await fetch('/api/admin/bootstrap',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({key})});const j=await r.json();if(!r.ok)throw Error(j.error||'관리자 등록 실패');$('bootstrapKey').value='';await refreshAccount();message.textContent='관리자 권한이 등록되었습니다.';}catch(err){message.textContent=err.message;}
+});
+$('adminOpen').addEventListener('click',async()=>{if(!isAdmin)return;$('adminPanel').hidden=false;await loadAdminUsers();$('adminPanel').scrollIntoView({behavior:'smooth',block:'start'});});
+$('adminClose').addEventListener('click',()=>$('adminPanel').hidden=true);
+$('adminRefresh').addEventListener('click',loadAdminUsers);
+async function loadAdminUsers(){
+  const host=$('adminUsers'),status=$('adminMessage');host.replaceChildren();status.textContent='회원 목록 불러오는 중...';
+  try{
+    const r=await fetch('/api/admin/users',{credentials:'same-origin',cache:'no-store'}),j=await r.json();if(!r.ok)throw Error(j.error||'회원 목록을 불러오지 못했습니다.');
+    status.textContent='총 '+j.users.length+'개 계정';
+    for(const u of j.users){
+      const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,1.4fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)';
+      const info=document.createElement('div');const name=document.createElement('strong');name.textContent=u.nickname+' · @'+u.username;name.style.fontSize='12px';const meta=document.createElement('div');meta.className='note';meta.textContent='ID '+u.id+' · '+(u.is_admin?'관리자':'회원')+' · '+new Date(Number(u.created_at)).toLocaleDateString();info.append(name,meta);
+      const field=document.createElement('input');field.type='password';field.placeholder='새 비밀번호 (8~72자)';field.minLength=8;field.maxLength=72;field.autocomplete='new-password';field.style.cssText='height:36px;margin:0;padding:0 9px;border:1px solid var(--line);background:var(--bg);color:var(--text);min-width:0';
+      const action=document.createElement('button');action.type='button';action.textContent='비밀번호 변경';action.disabled=Number(u.id)===Number(currentUser?.id);action.style.cssText='height:36px;padding:0 10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:11px';
+      const result=document.createElement('div');result.className='note';result.style.gridColumn='1 / -1';
+      action.addEventListener('click',async()=>{if(field.value.length<8||field.value.length>72){result.textContent='비밀번호는 8~72자여야 합니다.';return;}action.disabled=true;try{const res=await fetch('/api/admin/reset-password',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({userId:u.id,newPassword:field.value})});const out=await res.json();if(!res.ok)throw Error(out.error||'변경 실패');field.value='';result.textContent='변경 완료 · 기존 로그인 세션이 모두 종료되었습니다.';}catch(err){result.textContent=err.message;}finally{action.disabled=Number(u.id)===Number(currentUser?.id);}});
+      row.append(info,field,action,result);host.append(row);
+    }
+  }catch(err){status.textContent=err.message;}
+}
 document.querySelectorAll('[data-app]').forEach(el=>el.addEventListener('click',()=>{location.href='/go/'+el.dataset.app;}));
 $('themeToggle').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;localStorage.setItem('minhub-theme',next);});
 document.documentElement.dataset.theme=localStorage.getItem('minhub-theme')||'dark';
