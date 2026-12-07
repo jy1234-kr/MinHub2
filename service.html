@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MinHub 2 서비스</title>
+<style>
+:root{font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;--bg:#0b1220;--surface:#111c2e;--card:#17243a;--line:#263750;--text:#eef4ff;--muted:#9aacc5;--accent:#68a7ff;--blue:#397fe5;color-scheme:dark}
+:root[data-theme=light]{--bg:#f3f6fb;--surface:#fff;--card:#fff;--line:#dce5f1;--text:#142238;--muted:#63748c;--accent:#286ed2;--blue:#1e5bb6;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}.wrap{max-width:1050px;margin:auto;padding:24px clamp(16px,4vw,44px)}header{display:flex;align-items:center;gap:12px;margin-bottom:35px}.brand{font-weight:850;font-size:19px}.brand span{color:var(--accent)}.spacer{flex:1}button,a{font:inherit}button{cursor:pointer}.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 14px;border-radius:12px;text-decoration:none}.hero{padding:clamp(24px,5vw,42px);border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 90% 10%,#397fe533,transparent 40%),var(--surface)}.eyebrow{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,42px);margin:12px 0}.hero p{color:var(--muted);line-height:1.7;margin:0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}.card{padding:20px;border:1px solid var(--line);background:var(--card);border-radius:18px}.card h2{font-size:15px;margin:0 0 9px}.card p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}.note{margin-top:18px;padding:15px 17px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:12px;line-height:1.7}.actions{display:flex;gap:9px;margin-top:23px;flex-wrap:wrap}.primary{background:var(--blue);border-color:var(--blue);color:white}@media(max-width:580px){.grid{grid-template-columns:1fr}.wrap{padding:17px 14px}}
+</style></head><body><div class="wrap">
+<header><div class="brand">M MinHub <span>2</span></div><div class="spacer"></div><button class="btn" id="theme">테마 전환</button><a class="btn" href="index.html">← 메인 허브</a></header>
+<section class="hero"><div class="eyebrow">MINHUB SERVICE</div><h1 id="title">서비스</h1><p id="description">MinHub 서비스 공간</p><div class="actions"><a class="btn primary" href="index.html">대시보드로 돌아가기</a></div></section>
+<section class="grid"><article class="card"><h2 id="featureTitle">서비스 기능</h2><p id="featureText">이 서비스의 세부 기능을 준비하고 있습니다.</p></article><article class="card"><h2>계정 연동</h2><p>MinHub 통합 로그인은 인증 서버 연결 후 활성화됩니다. 현재 이 화면은 UI 시안이며 로그인이나 사용자 데이터 저장은 아직 동작하지 않습니다.</p></article></section>
+<div class="note" id="notice">현재 저장소에는 서비스 백엔드가 포함되어 있지 않습니다. 실제 채팅, 영상 재생, 게시글, Minecraft 서버 생성 기능은 각 서비스 API와 연결해야 합니다.</div>
+</div><script>
+const data={
+chat:{title:'채팅',desc:'실시간 대화와 채널을 위한 커뮤니케이션 공간',ft:'대화 공간',fx:'채널 목록, 대화 목록, 메시지 입력 UI를 연결할 수 있습니다.'},
+mintube:{title:'MinTube',desc:'Youtube.js 기반 영상 탐색 및 시청 서비스',ft:'영상 탐색',fx:'검색, 영상 목록, 플레이어 UI를 연결할 수 있습니다.'},
+community:{title:'커뮤니티',desc:'게시글과 주제별 토론을 위한 커뮤니티',ft:'게시판',fx:'게시글 목록, 글쓰기, 댓글 및 카테고리 UI를 연결할 수 있습니다.'},
+minecraft:{title:'Minecraft 멀티',desc:'개인 서버 생성과 공개 서버 탐색을 위한 공간',ft:'서버 관리',fx:'서버 생성, 주소 관리, 공개 서버 목록과 접속 안내 UI를 연결할 수 있습니다.'}
+};
+const key=new URLSearchParams(location.search).get('app')||'chat',item=data[key]||data.chat;
+document.title=item.title+' | MinHub 2';document.getElementById('title').textContent=item.title;document.getElementById('description').textContent=item.desc;document.getElementById('featureTitle').textContent=item.ft;document.getElementById('featureText').textContent=item.fx;
+const root=document.documentElement;function theme(t){root.dataset.theme=t;localStorage.setItem('minhub-theme',t)}theme(localStorage.getItem('minhub-theme')||'dark');document.getElementById('theme').onclick=()=>theme(root.dataset.theme==='dark'?'light':'dark');
+</script></body></html>
