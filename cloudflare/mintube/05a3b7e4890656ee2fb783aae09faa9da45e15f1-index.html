@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f9f9f9;
+            --bg-header: #ffffff;
+            --text-main: #0f0f0f;
+            --text-sub: #606060;
+            --border-color: #e5e5e5;
+            --chip-inactive: #f2f2f2;
+        }
+        .dark-mode {
+            --bg-main: #0f0f0f;
+            --bg-header: #0f0f0f;
+            --text-main: #f1f1f1;
+            --text-sub: #aaa;
+            --border-color: #272727;
+            --chip-inactive: #272727;
+        }
+        body { background-color: var(--bg-main); color: var(--text-main); font-family: "Roboto", Arial, sans-serif; transition: background 0.2s, color 0.2s; }
+        header { background-color: var(--bg-header); border-bottom: 1px solid var(--border-color); }
+        aside { background-color: var(--bg-header); border-right: 1px solid var(--border-color); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-red-600 selection:text-white">
+    
+    <!-- 상단 헤더 -->
+    <header class="fixed top-0 left-0 right-0 h-14 px-4 flex items-center justify-between z-50">
+        <div class="flex items-center gap-4">
+            <button class="hover:bg-black/10 dark:hover:bg-white/10 p-2.5 rounded-full transition"><i class="fa-solid fa-bars text-lg"></i></button>
+            <div class="flex items-center gap-1 cursor-pointer" onclick="goHome()">
+                <div class="bg-red-600 text-white w-8 h-6 rounded-lg flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-play text-xs"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tighter font-sans">YouTube<span class="text-[10px] text-zinc-500 font-normal ml-0.5 align-top">KR</span></span>
+            </div>
+        </div>
+
+        <div class="flex items-center flex-1 max-w-2xl mx-4 justify-center">
+            <div class="flex w-full max-w-xl items-center">
+                <div class="flex w-full bg-transparent border border-zinc-300 dark:border-zinc-700 rounded-l-full overflow-hidden focus-within:border-blue-500 pl-4">
+                    <input type="text" id="searchInput" placeholder="검색" class="w-full py-2 bg-transparent text-sm focus:outline-none">
+                </div>
+                <button onclick="searchVideos()" class="bg-zinc-100 dark:bg-[#222222] border border-l-0 border-zinc-300 dark:border-zinc-700 px-6 py-2.5 rounded-r-full hover:bg-zinc-200 dark:hover:bg-[#272727] transition">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <button onclick="toggleTheme()" class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition"><i id="themeIcon" class="fa-solid fa-moon text-lg"></i></button>
+            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center font-bold text-sm text-white cursor-pointer shadow-inner">M</div>
+        </div>
+    </header>
+
+    <div class="flex pt-14 min-h-screen">
+        <!-- 좌측 사이드바 -->
+        <aside class="w-64 fixed left-0 top-14 bottom-0 p-3 flex flex-col gap-1 overflow-y-auto hidden md:flex z-40 text-sm">
+            <a href="#" onclick="goHome(); return false;" class="flex items-center gap-6 px-3 py-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 font-bold transition">
+                <i class="fa-solid fa-house text-base w-6"></i> 홈
+            </a>
+            <a href="#" onclick="loadShortsView(); return false;" class="flex items-center gap-6 px-3 py-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition">
+                <i class="fa-solid fa-bolt text-base w-6"></i> Shorts
+            </a>
+            <a href="#" class="flex items-center gap-6 px-3 py-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition">
+                <i class="fa-solid fa-clapperboard text-base w-6"></i> 구독
+            </a>
+            <hr class="border-zinc-200 dark:border-zinc-800 my-3">
+            <div class="px-3 text-xs font-bold text-zinc-500 mb-1">내 페이지</div>
+            <a href="#" class="flex items-center gap-6 px-3 py-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition">
+                <i class="fa-solid fa-user text-base w-6"></i> 내 채널
+            </a>
+            <a href="#" class="flex items-center gap-6 px-3 py-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition">
+                <i class="fa-solid fa-clock-rotate-left text-base w-6"></i> 시청 기록
+            </a>
+        </aside>
+
+        <!-- 메인 컨텐츠 영역 -->
+        <main class="flex-1 md:ml-64 p-4 md:p-6">
+            
+            <!-- [1] 유튜브 시청 페이지 (실제 유튜브 레이아웃: 좌측 메인 플레이어+댓글/정보, 우측 연관 동영상) -->
+            <div id="watchView" class="hidden max-w-7xl mx-auto mb-12">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2">
+                        <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-zinc-200 dark:border-zinc-800">
+                            <div id="ytPlayer" class="absolute top-0 left-0 w-full h-full"></div>
+                        </div>
+                        <h2 id="watchVideoTitle" class="text-xl font-bold mt-3 px-1 leading-snug"></h2>
+                        <div class="flex items-center justify-between mt-3 px-1 flex-wrap gap-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
+                            <div class="flex items-center gap-3 cursor-pointer" id="watchChannelArea">
+                                <img id="watchChannelAvatarImg" src="" class="w-10 h-10 rounded-full object-cover hidden" alt="">
+                                <div id="watchChannelAvatarFallback" class="w-10 h-10 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-white text-sm">U</div>
+                                <div>
+                                    <h4 id="watchChannelName" class="font-bold text-sm">채널 이름</h4>
+                                    <p id="watchChannelSubCount" class="text-xs text-[var(--text-sub)]">구독자 0명</p>
+                                </div>
+                                <button id="subscribeBtn" onclick="toggleSubscribe(event)" class="ml-4 bg-black text-white dark:bg-white dark:text-black font-medium text-sm px-4 py-2 rounded-full transition">구독</button>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="bg-zinc-100 dark:bg-[#272727] hover:bg-zinc-200 dark:hover:bg-[#3f3f3f] px-4 py-2 rounded-full text-sm font-medium transition flex items-center gap-2"><i class="fa-regular fa-thumbs-up"></i> 좋아요</button>
+                                <button class="bg-zinc-100 dark:bg-[#272727] hover:bg-zinc-200 dark:hover:bg-[#3f3f3f] px-4 py-2 rounded-full text-sm font-medium transition flex items-center gap-2"><i class="fa-solid fa-share"></i> 공유</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 우측 추천 영상 패널 -->
+                    <div class="flex flex-col gap-4">
+                        <h3 class="font-bold text-base">관련 동영상</h3>
+                        <div id="watchRelatedList" class="flex flex-col gap-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- [2] Shorts 뷰어 -->
+            <div id="shortsView" class="hidden mb-8 flex flex-col items-center justify-center">
+                <h2 class="text-lg font-bold mb-4 w-full max-w-md text-left"><i class="fa-solid fa-bolt text-red-600 mr-2"></i> Shorts</h2>
+                <div id="shortsList" class="flex flex-col gap-8 items-center w-full"></div>
+            </div>
+
+            <!-- [3] 채널 페이지 -->
+            <div id="channelView" class="hidden mb-8">
+                <div id="channelBanner" class="w-full h-40 md:h-52 bg-zinc-300 dark:bg-zinc-800 rounded-2xl mb-6 bg-cover bg-center shadow-inner"></div>
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 px-2 mb-6">
+                    <div class="flex items-center gap-5">
+                        <img id="channelAvatarImg" src="" class="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover shadow-lg border-4 border-white dark:border-[#0f0f0f] hidden" alt="">
+                        <div id="channelAvatarFallback" class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-red-600 text-white flex items-center justify-center text-3xl font-bold shadow-lg border-4 border-white dark:border-[#0f0f0f]">C</div>
+                        <div>
+                            <h1 id="channelPageTitle" class="text-2xl font-black">채널명</h1>
+                            <p id="channelPageSubCount" class="text-sm text-[var(--text-sub)] mt-0.5">구독자 0명</p>
+                        </div>
+                    </div>
+                    <button id="channelSubBtn" onclick="toggleSubscribe(event)" class="bg-black text-white dark:bg-white dark:text-black font-medium px-6 py-2.5 rounded-full shadow hover:opacity-90 transition">구독</button>
+                </div>
+                <div class="flex border-b border-zinc-200 dark:border-zinc-800 gap-8 px-2 text-sm font-semibold mb-6 overflow-x-auto">
+                    <button onclick="switchChannelTab('home')" id="tabHome" class="pb-3 border-b-2 border-black dark:border-white text-black dark:text-white transition">홈</button>
+                    <button onclick="switchChannelTab('videos')" id="tabVideos" class="pb-3 border-b-2 border-transparent text-[var(--text-sub)] hover:text-black dark:hover:text-white transition">동영상</button>
+                    <button onclick="switchChannelTab('shorts')" id="tabShorts" class="pb-3 border-b-2 border-transparent text-[var(--text-sub)] hover:text-black dark:hover:text-white transition">Shorts</button>
+                    <button onclick="switchChannelTab('playlists')" id="tabPlaylists" class="pb-3 border-b-2 border-transparent text-[var(--text-sub)] hover:text-black dark:hover:text-white transition">재생목록</button>
+                </div>
+                <div id="channelVideosGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8"></div>
+            </div>
+
+            <!-- [4] 홈 화면 피드 -->
+            <div id="homeView">
+                <div id="chipsBar" class="flex gap-3 overflow-x-auto pb-4 mb-6 scrollbar-none text-sm sticky top-14 bg-[var(--bg-main)] z-30 pt-2">
+                    <button onclick="goHome()" class="px-3 py-1.5 rounded-lg bg-black text-white dark:bg-white dark:text-black font-medium shrink-0 transition">전체</button>
+                    <button onclick="searchVideosCustom('실시간')" class="px-3 py-1.5 rounded-lg bg-[var(--chip-inactive)] shrink-0 transition">실시간</button>
+                    <button onclick="searchVideosCustom('음악')" class="px-3 py-1.5 rounded-lg bg-[var(--chip-inactive)] shrink-0 transition">음악</button>
+                    <button onclick="searchVideosCustom('게임')" class="px-3 py-1.5 rounded-lg bg-[var(--chip-inactive)] shrink-0 transition">게임</button>
+                </div>
+
+                <div id="sectionTitle" class="text-lg font-bold mb-4 px-1">🔥 알고리즘 추천 피드</div>
+                <div id="resultsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 mb-12"></div>
+
+                <div id="historySection">
+                    <div class="text-lg font-bold mb-4 px-1 flex justify-between items-center border-t border-zinc-200 dark:border-zinc-800 pt-6">
+                        <span>최근 시청 기록</span>
+                        <button onclick="clearHistory()" class="text-xs text-[var(--text-sub)] hover:underline">기록 삭제</button>
+                    </div>
+                    <div id="historyGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        let player;
+        let currentChannelData = null;
+        let subscribedChannels = JSON.parse(localStorage.getItem('mintube_subs') || '{}');
+        let activeChannelId = null;
+
+        window.onYouTubeIframeAPIReady = function() {
+            player = new YT.Player('ytPlayer', {
+                height: '100%',
+                width: '100%',
+                playerVars: { 'autoplay': 1, 'controls': 1, 'rel': 0 }
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            goHome();
+            loadHistory();
+        });
+
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('themeIcon');
+            body.classList.toggle('dark-mode');
+            icon.className = body.classList.contains('dark-mode') ? "fa-solid fa-sun text-lg" : "fa-solid fa-moon text-lg";
+        }
+
+        function goHome() {
+            document.getElementById('watchView').classList.add('hidden');
+            document.getElementById('channelView').classList.add('hidden');
+            document.getElementById('shortsView').classList.add('hidden');
+            document.getElementById('homeView').classList.remove('hidden');
+            
+            document.getElementById('sectionTitle').textContent = "🔥 알고리즘 추천 피드";
+            loadAlgorithmFeed();
+            loadHistory();
+        }
+
+        async function loadAlgorithmFeed() {
+            const resultsGrid = document.getElementById('resultsGrid');
+            resultsGrid.innerHTML = '<p class="col-span-full text-center text-zinc-500 py-16 text-sm animate-pulse">알고리즘 피드 분석 중...</p>';
+
+            try {
+                const res = await fetch('/api/home');
+                const items = await res.json();
+                resultsGrid.innerHTML = '';
+                if (!items || items.length === 0) {
+                    resultsGrid.innerHTML = '<p class="col-span-full text-center text-zinc-500 py-16 text-sm">피드를 불러오지 못했습니다.</p>';
+                    return;
+                }
+                items.forEach(item => renderCard(item, resultsGrid));
+            } catch (e) {
+                resultsGrid.innerHTML = '<p class="col-span-full text-center text-red-500 py-16 text-sm">오류가 발생했습니다.</p>';
+            }
+        }
+
+        async function loadShortsView() {
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('watchView').classList.add('hidden');
+            document.getElementById('channelView').classList.add('hidden');
+            document.getElementById('shortsView').classList.remove('hidden');
+
+            const shortsList = document.getElementById('shortsList');
+            shortsList.innerHTML = '<p class="text-center text-zinc-500 py-16 text-sm animate-pulse">Shorts 불러오는 중...</p>';
+
+            try {
+                const res = await fetch('/api/shorts');
+                const items = await res.json();
+                shortsList.innerHTML = '';
+                items.forEach(item => {
+                    const { videoId } = item.id;
+                    const { title, channelTitle } = item.snippet;
+                    const card = document.createElement('div');
+                    card.className = 'w-full max-w-sm aspect-[9/16] bg-black rounded-3xl overflow-hidden shadow-2xl relative flex flex-col justify-end border border-zinc-800';
+                    card.innerHTML = '<iframe class="absolute inset-0 w-full h-full pointer-events-auto" src="https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=0&loop=1&playlist=' + videoId + '" frameborder="0" allowfullscreen></iframe><div class="relative z-10 p-4 bg-gradient-to-t from-black/80 via-black/30 to-transparent text-white pointer-events-none"><h3 class="font-bold text-sm line-clamp-2">' + title + '</h3><p class="text-xs text-zinc-300 mt-1">' + channelTitle + '</p></div>';
+                    shortsList.appendChild(card);
+                });
+            } catch (e) {
+                shortsList.innerHTML = '<p class="text-center text-red-500 py-16 text-sm">Shorts를 불러오지 못했습니다.</p>';
+            }
+        }
+
+        function toggleSubscribe(e) {
+            e.stopPropagation();
+            if (!activeChannelId) return;
+            const isSubscribed = !!subscribedChannels[activeChannelId];
+            subscribedChannels[activeChannelId] = !isSubscribed;
+            localStorage.setItem('mintube_subs', JSON.stringify(subscribedChannels));
+            updateSubscribeButtons();
+        }
+
+        function updateSubscribeButtons() {
+            const isSub = !!subscribedChannels[activeChannelId];
+            ['subscribeBtn', 'channelSubBtn'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) {
+                    if (isSub) {
+                        btn.textContent = '구독중';
+                        btn.className = btn.className.replace('bg-black text-white dark:bg-white dark:text-black', 'bg-zinc-200 text-black dark:bg-zinc-800 dark:text-white');
+                    } else {
+                        btn.textContent = '구독';
+                        btn.className = btn.className.replace('bg-zinc-200 text-black dark:bg-zinc-800 dark:text-white', 'bg-black text-white dark:bg-white dark:text-black');
+                    }
+                }
+            });
+        }
+
+        function playVideo(videoId, title, channelTitle, channelId, channelThumbnail) {
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('channelView').classList.add('hidden');
+            document.getElementById('shortsView').classList.add('hidden');
+            document.getElementById('watchView').classList.remove('hidden');
+
+            activeChannelId = channelId || 'default';
+            updateSubscribeButtons();
+
+            if (player && typeof player.loadVideoById === 'function') {
+                player.loadVideoById(videoId);
+            }
+
+            document.getElementById('watchVideoTitle').textContent = title;
+            document.getElementById('watchChannelName').textContent = channelTitle;
+            
+            const avatarImg = document.getElementById('watchChannelAvatarImg');
+            const avatarFallback = document.getElementById('watchChannelAvatarFallback');
+            if (channelThumbnail) {
+                avatarImg.src = channelThumbnail;
+                avatarImg.classList.remove('hidden');
+                avatarFallback.classList.add('hidden');
+            } else {
+                avatarImg.classList.add('hidden');
+                avatarFallback.classList.remove('hidden');
+                avatarFallback.textContent = channelTitle ? channelTitle.charAt(0).toUpperCase() : 'U';
+            }
+
+            document.getElementById('watchChannelArea').onclick = () => { if (channelId) openChannel(channelId, channelTitle); };
+
+            // 관련 동영상 로드
+            fetch('/api/home').then(res => res.json()).then(items => {
+                const list = document.getElementById('watchRelatedList');
+                list.innerHTML = '';
+                items.filter(i => i.id.videoId !== videoId).slice(0, 8).forEach(item => {
+                    const el = document.createElement('div');
+                    el.className = 'flex gap-2 cursor-pointer group';
+                    el.innerHTML = '<div class="w-40 aspect-video bg-zinc-200 dark:bg-zinc-800 rounded-lg overflow-hidden shrink-0"><img src="' + item.snippet.thumbnails.medium.url + '" class="w-full h-full object-cover group-hover:scale-105 transition"></div><div class="flex flex-col"><h4 class="text-xs font-semibold line-clamp-2 group-hover:text-blue-500">' + item.snippet.title + '</h4><p class="text-[10px] text-[var(--text-sub)] mt-1">' + item.snippet.channelTitle + '</p></div>';
+                    el.onclick = () => playVideo(item.id.videoId, item.snippet.title, item.snippet.channelTitle, item.snippet.channelId, item.snippet.channelThumbnail);
+                    list.appendChild(el);
+                });
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function openChannel(channelId, channelTitle) {
+            if (!channelId) return;
+            activeChannelId = channelId;
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('watchView').classList.add('hidden');
+            document.getElementById('shortsView').classList.add('hidden');
+            document.getElementById('channelView').classList.remove('hidden');
+
+            document.getElementById('channelPageTitle').textContent = channelTitle || '채널';
+            updateSubscribeButtons();
+
+            const grid = document.getElementById('channelVideosGrid');
+            grid.innerHTML = '<p class="col-span-full text-center text-zinc-500 py-16 text-sm animate-pulse">채널 정보 로딩 중...</p>';
+
+            try {
+                const res = await fetch('/api/channel?id=' + encodeURIComponent(channelId));
+                const data = await res.json();
+                currentChannelData = data;
+
+                document.getElementById('channelPageTitle').textContent = data.channelName;
+                document.getElementById('channelPageSubCount').textContent = data.subscriberCount;
+                
+                const banner = document.getElementById('channelBanner');
+                if (data.bannerUrl) banner.style.backgroundImage = 'url(' + data.bannerUrl + ')';
+                else banner.style.backgroundImage = 'none';
+
+                const avatarImg = document.getElementById('channelAvatarImg');
+                const avatarFallback = document.getElementById('channelAvatarFallback');
+                if (data.avatarUrl) {
+                    avatarImg.src = data.avatarUrl;
+                    avatarImg.classList.remove('hidden');
+                    avatarFallback.classList.add('hidden');
+                } else {
+                    avatarImg.classList.add('hidden');
+                    avatarFallback.classList.remove('hidden');
+                    avatarFallback.textContent = data.channelName.charAt(0).toUpperCase();
+                }
+
+                grid.innerHTML = '';
+                if (!data.items || data.items.length === 0) {
+                    grid.innerHTML = '<p class="col-span-full text-center text-zinc-500 py-16 text-sm">업로드된 영상이 없습니다.</p>';
+                    return;
+                }
+                data.items.forEach(item => renderCard(item, grid));
+            } catch (e) {
+                grid.innerHTML = '<p class="col-span-full text-center text-red-500 py-16 text-sm">채널을 불러오지 못했습니다.</p>';
+            }
+        }
+
+        function switchChannelTab(tabName) {
+            ['tabHome', 'tabVideos', 'tabShorts', 'tabPlaylists'].forEach(id => {
+                const el = document.getElementById(id);
+                el.style.borderBottomColor = 'transparent';
+                el.style.color = 'var(--text-sub)';
+            });
+
+            const activeTab = document.getElementById('tab' + tabName.charAt(0).toUpperCase() + tabName.slice(1));
+            if (activeTab) {
+                activeTab.style.borderBottomColor = document.body.classList.contains('dark-mode') ? '#fff' : '#000';
+                activeTab.style.color = document.body.classList.contains('dark-mode') ? '#fff' : '#000';
+            }
+
+            const grid = document.getElementById('channelVideosGrid');
+            grid.innerHTML = '';
+
+            if (!currentChannelData || !currentChannelData.items) return;
+
+            if (tabName === 'playlists') {
+                grid.innerHTML = '<p class="col-span-full text-center text-zinc-500 py-12 text-sm">생성된 재생목록이 없습니다.</p>';
+            } else if (tabName === 'shorts') {
+                const shorts = currentChannelData.items.filter(i => i.snippet.title.includes('shorts') || i.snippet.title.includes('#'));
+                const target = shorts.length > 0 ? shorts : currentChannelData.items;
+                target.forEach(item => renderCard(item, grid));
+            } else {
+                currentChannelData.items.forEach(item => renderCard(item, grid));
+            }
+        }
+
+        async function searchVideos() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) { goHome(); return; }
+            searchVideosCustom(query);
+        }
+
+        async function searchVideosCustom(query) {
+            document.getElementById('searchInput').value = query;
+            document.getElementById('watchView').classList.add('hidden');
+            document.getElementById('channelView').classList.add('hidden');
+            document.getElementById('shortsView').classList.add('hidden');
+            document.getElementById('homeView').classList.remove('hidden');
+
+            const resultsGrid = document.getElementById('resultsGrid');
+            document.getElementById('sectionTitle').textContent = "🔍 '" + query + "' 검색 결과";
+            resultsGrid.innerHTML = '<p class="col-span-full text-center text-zinc-500 py-16 text-sm animate-pulse">검색 중...</p>';
+
+            try {
+                const res = await fetch('/api/search?q=' + encodeURIComponent(query));
+                const items = await res.json();
+                resultsGrid.innerHTML = '';
+                if (items.error || items.length === 0) {
+                    resultsGrid.innerHTML = '<p class="col-span-full text-center text-zinc-500 py-16 text-sm">검색 결과가 없습니다.</p>';
+                    return;
+                }
+                items.forEach(item => renderCard(item, resultsGrid));
+            } catch (e) {
+                resultsGrid.innerHTML = '<p class="col-span-full text-center text-red-500 py-16 text-sm">오류가 발생했습니다.</p>';
+            }
+        }
+
+        function renderCard(item, container) {
+            const { videoId } = item.id;
+            const { title, channelTitle, channelId, publishedTimeText, thumbnails, channelThumbnail } = item.snippet;
+            const thumbUrl = thumbnails?.medium?.url || '';
+
+            const card = document.createElement('div');
+            card.className = 'flex flex-col gap-3 cursor-pointer group';
+            
+            let avatarHTML = '';
+            if (channelThumbnail && channelThumbnail.startsWith('http')) {
+                avatarHTML = '<img src="' + channelThumbnail + '" class="w-9 h-9 rounded-full object-cover shrink-0 hover:opacity-85">';
+            } else {
+                avatarHTML = '<div class="w-9 h-9 rounded-full bg-zinc-400 dark:bg-zinc-700 flex items-center justify-center font-bold text-xs text-white shrink-0 hover:opacity-85">' + (channelTitle ? channelTitle.charAt(0).toUpperCase() : 'U') + '</div>';
+            }
+
+            card.innerHTML = '<div class="relative w-full aspect-video bg-zinc-200 dark:bg-[#272727] rounded-xl overflow-hidden shadow-sm"><img src="' + thumbUrl + '" alt="' + title + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"></div><div class="flex gap-3 px-0.5"><div class="channel-avatar shrink-0">' + avatarHTML + '</div><div class="flex flex-col overflow-hidden"><h3 class="font-medium text-sm leading-snug line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-zinc-200">' + title + '</h3><p class="channel-name text-xs text-[var(--text-sub)] mt-1 hover:underline">' + channelTitle + '</p><p class="text-xs text-[var(--text-sub)] mt-0.5">' + publishedTimeText + '</p></div></div>';
+
+            card.onclick = (e) => {
+                if (e.target.closest('.channel-avatar') || e.target.closest('.channel-name')) {
+                    if (channelId) {
+                        openChannel(channelId, channelTitle);
+                        return;
+                    }
+                }
+                playVideo(videoId, title, channelTitle, channelId, channelThumbnail);
+                saveHistory(item);
+            };
+            container.appendChild(card);
+        }
+
+        function saveHistory(item) {
+            let history = JSON.parse(localStorage.getItem('mintube_history') || '[]');
+            history = history.filter(h => h.id.videoId !== item.id.videoId);
+            history.unshift(item);
+            if (history.length > 8) history.pop();
+            localStorage.setItem('mintube_history', JSON.stringify(history));
+        }
+
+        function loadHistory() {
+            const historyGrid = document.getElementById('historyGrid');
+            const history = JSON.parse(localStorage.getItem('mintube_history') || '[]');
+            historyGrid.innerHTML = '';
+            if (history.length === 0) {
+                historyGrid.innerHTML = '<p class="col-span-full text-center text-zinc-400 py-6 text-xs">최근 시청 기록이 없습니다.</p>';
+                return;
+            }
+            history.forEach(item => renderCard(item, historyGrid));
+        }
+
+        function clearHistory() {
+            localStorage.removeItem('mintube_history');
+            loadHistory();
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchVideos();
+        });
+    </script>
+<style>#minhub-account{position:fixed;right:14px;bottom:14px;z-index:9999;background:#222;color:#fff;border:1px solid #777;border-radius:10px;padding:9px 12px;font:13px Arial;box-shadow:0 2px 12px #0004}#minhub-account button{margin-left:8px;border:0;border-radius:6px;padding:5px 8px;cursor:pointer}</style><div id="minhub-account" hidden></div><script>(async()=>{try{const r=await fetch('/api/me'),j=await r.json();if(j.user){const e=document.getElementById('minhub-account');e.hidden=false;e.textContent='MinHub 로그인: '+j.user.nickname;const b=document.createElement('button');b.textContent='로그아웃';b.onclick=async()=>{await fetch('/api/logout',{method:'POST'});location.reload()};e.appendChild(b)}}catch{}})();</script></body>
+</html>
